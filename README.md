@@ -15,10 +15,10 @@ axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` outside t
 Links: [statements](NoncrossingConfigurations/Statements.lean) ·
 [correspondence record](FORMALIZATION_REPORT.md) · [verification](#verify).
 
-The formalization follows arXiv v1. The journal version numbers results differently (arXiv $k.m$
-is journal $(k+1).m$), adds a Theorem 3.8 on non-crossing graphs and partitions, outside the scope,
-and has no numbered counterpart of Remark 3.8 of v1; see
-[Versions and numbering](FORMALIZATION_REPORT.md#versions-and-numbering). Conjecture 3.9 (the
+The formalization follows arXiv v1. The journal version numbers results differently (see the
+[correspondence table](FORMALIZATION_REPORT.md#versions-and-numbering)), adds a Theorem 3.8 on
+non-crossing graphs and partitions, outside the scope, and has no numbered counterpart of Remark
+3.8 of v1. Conjecture 3.9 (the
 concentration of the maximal vertex degree) is the proposition `conjecture_3_9` in
 [Defs.lean](NoncrossingConfigurations/Defs.lean); it has since been proved by K. Rivera-Lopez and
 D. Rizzolo ([arXiv:2204.01687](https://arxiv.org/abs/2204.01687), Theorem 1), not here.
@@ -62,8 +62,8 @@ The formalization found five errors in numbered statements, and the Lean stateme
 corrected ones: Proposition 1.2 (the trees are finite), Lemma 2.5 (the bound is $\max(1,|u|)$),
 Theorem 2.7 (i) (the constant carries the span $d$, along $n-2\in H$), Remark 3.2 (the offspring
 law is critical) and Proposition 3.5 (the limit is $1$; the journal's Proposition 4.5 already says
-so). Theorem 2.7 (ii) is stated with its range (admissible sizes) and its mode of convergence
-(Hausdorff metric) made explicit, which the paper leaves implicit. See
+so). In Theorem 2.7 (ii), which the paper restricts to admissible sizes, the mode of convergence
+(in distribution, for the Hausdorff metric), left implicit by the paper, is made explicit. See
 [Corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper) and
 [Substantive differences](FORMALIZATION_REPORT.md#substantive-differences). Form choices: the
 polygon is drawn clockwise (the uniform law is conjugation invariant); the children of the dual

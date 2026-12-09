@@ -10,9 +10,11 @@ project:
     critical Galton-Watson tree. Eleven results are compared with a Mathlib-only
     statement file: the local limit for the number of leaves and the asymptotics
     of the number of dissections (Lemma 1.5, Corollary 1.6); the convergence of
-    uniform dissections to the Brownian triangulation, and of dissections
-    with prescribed face degrees along admissible sizes (Theorems 2.1 (i), (ii)
-    and 2.7 (i), (ii)); the number of intersections with a chord (Proposition
+    uniform dissections (Theorem 2.1 (i)) and of uniform non-crossing trees
+    (Theorem 2.1 (ii)) to the Brownian triangulation; the asymptotic number of
+    dissections whose face degrees lie in a set A (Theorem 2.7 (i)) and their
+    convergence to the Brownian triangulation along admissible sizes (Theorem
+    2.7 (ii)); the number of intersections with a chord (Proposition
     2.3); the degree of the root face and of the vertex 1 (Propositions 3.4 and
     3.6); the maximal face degree (Proposition 3.5); and the maximal vertex
     degree (Theorem 3.7). The repository proves the other numbered results too,
@@ -37,10 +39,10 @@ sources:
     note: >-
       Published as Random Structures & Algorithms 45(2) (2014) 236-260,
       doi:10.1002/rsa.20481. The formalization follows arXiv v1, whose numbering
-      differs from the journal's (arXiv k.m is journal (k+1).m; the journal's
-      Theorem 3.8 on non-crossing graphs and partitions is outside the scope;
-      Remark 3.8 of v1 has no numbered counterpart); see "Versions and
-      numbering" in FORMALIZATION_REPORT.md. The paper is not redistributed in
+      differs from the journal's (the correspondence table is in "Versions and
+      numbering" in FORMALIZATION_REPORT.md; the journal's Theorem 3.8 on
+      non-crossing graphs and partitions is outside the scope; Remark 3.8 of
+      v1 has no numbered counterpart). The paper is not redistributed in
       this repository and is not covered by the code license. Corrections to
       the paper are listed in FORMALIZATION_REPORT.md.
 related_formalizations:
@@ -134,8 +136,8 @@ fidelity:
     Proposition 1.2 (the trees are finite), Lemma 2.5 (the bound is
     max(1, |u|)), Theorem 2.7 (i) (the constant carries the span d, along
     n - 2 in H), Remark 3.2 (the offspring law is critical) and Proposition
-    3.5 (the limit is 1). Theorem 2.7 (ii) only makes the range (admissible
-    sizes) and the mode of convergence explicit. Form choices:
+    3.5 (the limit is 1). Theorem 2.7 (ii) only makes the mode of convergence
+    explicit (the paper restricts it to admissible sizes). Form choices:
     the polygon is drawn clockwise, so the dissections are the complex
     conjugates of the paper's, with the same uniform law; the children of the
     dual tree are in the mirror order of the paper's figures; Theorem 3.1 is
@@ -233,7 +235,7 @@ alignment:
       lean: NoncrossingConfigurations.theorem_2_7_i, NoncrossingConfigurations.theorem_2_7_ii
       module: NoncrossingConfigurations.Statements
       status: proved
-      note: '(i) corrected: constant with the span d, along n - 2 in H (D3); (ii) range (admissible sizes) and mode of convergence made explicit; both compared with Comparator'
+      note: '(i) corrected: constant with the span d, along n - 2 in H (D3); (ii) mode of convergence made explicit, along admissible sizes as in the paper; both compared with Comparator'
     - source: 'Theorem 3.1'
       lean: NoncrossingConfigurations.theorem_3_1
       module: NoncrossingConfigurations.Statements
