@@ -133,8 +133,9 @@ fidelity:
     Five statements are corrected, as FORMALIZATION_REPORT.md records:
     Proposition 1.2 (the trees are finite), Lemma 2.5 (the bound is
     max(1, |u|)), Theorem 2.7 (i) (the constant carries the span d, along
-    n - 2 in H) and (ii) (along admissible sizes), Remark 3.2 (the offspring
-    law is critical) and Proposition 3.5 (the limit is 1). Form choices:
+    n - 2 in H), Remark 3.2 (the offspring law is critical) and Proposition
+    3.5 (the limit is 1). Theorem 2.7 (ii) only makes the range (admissible
+    sizes) and the mode of convergence explicit. Form choices:
     the polygon is drawn clockwise, so the dissections are the complex
     conjugates of the paper's, with the same uniform law; the children of the
     dual tree are in the mirror order of the paper's figures; Theorem 3.1 is
@@ -150,10 +151,11 @@ review:
     proofs. The proofs of the main results, of the corrected statements and of
     the results whose proof must follow the source were re-audited by agents
     other than their authors; the others were checked by the kernel against
-    the frozen statement. A local run of the Comparator tools (statement
-    comparison, axiom check, leanchecker and NanoDa replay) passed. The CI
-    workflow and the Palomar preflight have not yet run on the public
-    repository.
+    the frozen statement. On the first commit of this repository, checked
+    in a fresh clone, the strict build passed and a local run of the
+    Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
+    replay) passed; later commits change documentation only. The CI workflow
+    and the Palomar preflight have not yet run on the public repository.
 alignment:
   namespace: NoncrossingConfigurations
   statements:
@@ -231,7 +233,7 @@ alignment:
       lean: NoncrossingConfigurations.theorem_2_7_i, NoncrossingConfigurations.theorem_2_7_ii
       module: NoncrossingConfigurations.Statements
       status: proved
-      note: 'Corrected: (i) constant with the span d, along n - 2 in H; (ii) along admissible sizes (D3); both compared with Comparator'
+      note: '(i) corrected: constant with the span d, along n - 2 in H (D3); (ii) range (admissible sizes) and mode of convergence made explicit; both compared with Comparator'
     - source: 'Theorem 3.1'
       lean: NoncrossingConfigurations.theorem_3_1
       module: NoncrossingConfigurations.Statements

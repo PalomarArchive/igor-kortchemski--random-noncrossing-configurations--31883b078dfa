@@ -40,12 +40,12 @@ statement file; names are in the namespace `NoncrossingConfigurations`.
 | Theorem 2.7 (ii) | `theorem_2_7_ii` | such dissections converge to the Brownian triangulation, along admissible sizes |
 | Proposition 3.4 | `proposition_3_4` | the degree of the root face converges in law to an explicit distribution |
 | Proposition 3.5 | `proposition_3_5` | the maximal face degree concentrates around $\log_\beta n$, with the limit $1$ |
-| Proposition 3.6 | `proposition_3_6` | the degree of the vertex 1 converges to a sum of two independent geometric variables |
-| Theorem 3.7 | `theorem_3_7` | bound on the maximal vertex degree $\Delta^{(n)}$ |
+| Proposition 3.6 | `proposition_3_6` | the number of diagonals adjacent to the vertex 1 converges in law to a sum of two independent geometric variables |
+| Theorem 3.7 | `theorem_3_7` | upper bound: the maximal number of diagonals at a vertex is below $\log_b n+(1+c)\log_b\log_b n$ with probability tending to 1, $b=1+\sqrt2$ |
 
 The other numbered results are in [Statements.lean](NoncrossingConfigurations/Statements.lean),
-with the same names in lower case (`definition_1_1_dissection`, `proposition_1_2`, `theorem_3_1`,
-`remark_3_8`, and so on):
+named after the paper's results in lower case with underscores (some with a suffix, such as
+`definition_1_1_faces` or `theorem_2_1_limit`):
 
 | Paper | Lean |
 | --- | --- |
@@ -55,15 +55,15 @@ with the same names in lower case (`definition_1_1_dissection`, `proposition_1_2
 | Theorem 2.1, limit identified | `theorem_2_1_limit` (formula (defbl)) |
 | Theorem 3.1, Remark 3.2, Lemma 3.3 | `theorem_3_1`, `remark_3_2`, `lemma_3_3` |
 | Remark 3.8 | `remark_3_8` |
-| Conjecture 3.9 | `conjecture_3_9` (stated only) |
 
 ## Corrections and departures
 
 The formalization found five errors in numbered statements, and the Lean statements are the
 corrected ones: Proposition 1.2 (the trees are finite), Lemma 2.5 (the bound is $\max(1,|u|)$),
-Theorem 2.7 (i) (the constant carries the span $d$, along $n-2\in H$) and (ii) (along admissible
-sizes), Remark 3.2 (the offspring law is critical) and Proposition 3.5 (the limit is $1$; the
-journal's Proposition 4.5 already says so). See
+Theorem 2.7 (i) (the constant carries the span $d$, along $n-2\in H$), Remark 3.2 (the offspring
+law is critical) and Proposition 3.5 (the limit is $1$; the journal's Proposition 4.5 already says
+so). Theorem 2.7 (ii) is stated with its range (admissible sizes) and its mode of convergence
+(Hausdorff metric) made explicit, which the paper leaves implicit. See
 [Corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper) and
 [Substantive differences](FORMALIZATION_REPORT.md#substantive-differences). Form choices: the
 polygon is drawn clockwise (the uniform law is conjugation invariant); the children of the dual
