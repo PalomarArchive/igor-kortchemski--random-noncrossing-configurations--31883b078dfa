@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Random non-crossing plane configurations: A conditioned Galton-Watson tree approach: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/random-noncrossing-configurations
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - non-crossing configurations
+  - random dissections
+  - Galton-Watson trees
+  - Brownian triangulation
+abstract: >-
+  Lean 4 formalization of "Random non-crossing plane configurations: A
+  conditioned Galton-Watson tree approach" by Nicolas Curien and Igor
+  Kortchemski (arXiv:1201.3354v1). Every numbered result of the paper is stated
+  in Lean and proved, often from the random-trees library, with Conjecture 3.9
+  stated only; five statements are corrected, as the report records. The main
+  results include the convergence of uniform dissections to the Brownian
+  triangulation (Theorem 2.1), its extension to dissections with prescribed
+  face degrees (Theorem 2.7), the number of intersections with a chord
+  (Proposition 2.3) and the maximal face and vertex degrees (Proposition 3.5,
+  Theorem 3.7). The proofs use only the axioms propext, Classical.choice and
+  Quot.sound. Produced with AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "Random non-crossing plane configurations: A conditioned Galton-Watson tree approach"
+    authors:
+      - family-names: Curien
+        given-names: Nicolas
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Random Structures & Algorithms
+    volume: 45
+    issue: "2"
+    year: 2014
+    start: 236
+    end: 260
+    doi: 10.1002/rsa.20481
+    url: https://doi.org/10.1002/rsa.20481

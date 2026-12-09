@@ -1,0 +1,281 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: "Random non-crossing plane configurations: A conditioned Galton-Watson tree approach"
+  description: >-
+    Lean 4 formalization of every numbered result of arXiv:1201.3354v1,
+    "Random non-crossing plane configurations: A conditioned Galton-Watson tree
+    approach" by Nicolas Curien and Igor Kortchemski, with Conjecture 3.9
+    stated only. A uniform dissection of a polygon is coded by a leaf-conditioned
+    critical Galton-Watson tree. Eleven results are compared with a Mathlib-only
+    statement file: the local limit for the number of leaves and the asymptotics
+    of the number of dissections (Lemma 1.5, Corollary 1.6); the convergence of
+    uniform dissections to the Brownian triangulation, and of dissections
+    with prescribed face degrees along admissible sizes (Theorems 2.1 (i), (ii)
+    and 2.7 (i), (ii)); the number of intersections with a chord (Proposition
+    2.3); the degree of the root face and of the vertex 1 (Propositions 3.4 and
+    3.6); the maximal face degree (Proposition 3.5); and the maximal vertex
+    degree (Theorem 3.7). The repository proves the other numbered results too,
+    from the bijection with plane trees (Section 1) to the local limit around the
+    root (Section 3.1), often from the random-trees library.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J80, 60C05, 05C80, 05C05, 60F17, 05A15]
+sources:
+  - title: "Random non-crossing plane configurations: A conditioned Galton-Watson tree approach"
+    authors: [Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1201.3354v1
+    type: paper
+    location: https://arxiv.org/abs/1201.3354v1
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published as Random Structures & Algorithms 45(2) (2014) 236-260,
+      doi:10.1002/rsa.20481. The formalization follows arXiv v1, whose numbering
+      differs from the journal's (arXiv k.m is journal (k+1).m; the journal's
+      Theorem 3.8 on non-crossing graphs and partitions is outside the scope;
+      Remark 3.8 of v1 has no numbered counterpart); see "Versions and
+      numbering" in FORMALIZATION_REPORT.md. The paper is not redistributed in
+      this repository and is not covered by the code license. Corrections to
+      the paper are listed in FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.0.1, commit 3fe0ebb65a83f140bcdc288df6a00d659476cba3.
+      It already contains much of the theory this paper uses (dissections and
+      their dual trees, leaf-conditioned Galton-Watson trees, the Brownian
+      triangulation, the local limit theorems); many results here are proved
+      from it after a bridge to the paper's formulation, as FORMALIZATION_REPORT.md
+      (D8) says. The Challenge restates the library definitions it needs with
+      Mathlib imports only.
+status:
+  scope: >-
+    Every numbered result of arXiv:1201.3354v1 is stated in Lean and proved,
+    except Conjecture 3.9, which is stated only (the proposition
+    NoncrossingConfigurations.conjecture_3_9) and not proved here; it has since
+    been proved by K. Rivera-Lopez and D. Rizzolo (arXiv:2204.01687, Theorem 1).
+    The repository proves 29 theorems in Statements.lean, covering the other 23
+    numbered items. The compared targets, listed in comparator.json and restated
+    in Challenge.lean, are Lemma 1.5, Corollary 1.6, Theorem 2.1 (i) and (ii),
+    Proposition 2.3, Theorem 2.7 (i) and (ii), Propositions 3.4, 3.5 and 3.6
+    and Theorem 3.7, plus the pin definition_1_7_shape of the shape of a
+    non-crossing tree, a definition hole, and the construction facts used inside
+    definitions. The Challenge imports only Mathlib and restates every
+    definition these statements reach. Theorem 3.1 is proved but not compared:
+    its Kesten law is defined by library declarations that a Mathlib-only
+    Challenge cannot restate. Outside the scope are the unnumbered claims of the
+    paper (other configurations, the longest diagonal, heuristic remarks).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: NoncrossingConfigurations.lemma_1_5
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.corollary_1_6
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.theorem_2_1_i
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.theorem_2_1_ii
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.proposition_2_3
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.theorem_2_7_i
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.theorem_2_7_ii
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.proposition_3_4
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.proposition_3_5
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.proposition_3_6
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NoncrossingConfigurations.theorem_3_7
+      file: NoncrossingConfigurations/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents with a coordinating agent
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.0.1. Statements
+        were drafted, audited by independent agents and read back blind, and
+        approved by the author before proof work, then frozen. Every proof was
+        kernel-checked against the frozen statements, and most proofs were
+        re-audited by agents of another model family than their authors.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper, preserving hypotheses,
+        quantifiers and boundary cases; when a printed statement or argument is
+        faulty, record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Five statements are corrected, as FORMALIZATION_REPORT.md records:
+    Proposition 1.2 (the trees are finite), Lemma 2.5 (the bound is
+    max(1, |u|)), Theorem 2.7 (i) (the constant carries the span d, along
+    n - 2 in H) and (ii) (along admissible sizes), Remark 3.2 (the offspring
+    law is critical) and Proposition 3.5 (the limit is 1). Form choices:
+    the polygon is drawn clockwise, so the dissections are the complex
+    conjugates of the paper's, with the same uniform law; the children of the
+    dual tree are in the mirror order of the paper's figures; Theorem 3.1 is
+    stated setwise, as convergence of the probability of every set of finite
+    trees; Remark 2.4 is stated in Skorokhod form, on one probability space;
+    and I^{alpha,beta} counts intersection points. Conjecture 3.9 is stated
+    only. Some proof routes differ from the paper's, as the report explains.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  notes: >-
+    The statements had independent agent audits against the source and blind
+    read-backs of the main theorems, then the author's approval before the
+    proofs. The proofs of the main results, of the corrected statements and of
+    the results whose proof must follow the source were re-audited by agents
+    other than their authors; the others were checked by the kernel against
+    the frozen statement. A local run of the Comparator tools (statement
+    comparison, axiom check, leanchecker and NanoDa replay) passed. The CI
+    workflow and the Palomar preflight have not yet run on the public
+    repository.
+alignment:
+  namespace: NoncrossingConfigurations
+  statements:
+    - source: 'Definition 1.1'
+      lean: NoncrossingConfigurations.definition_1_1_dissection, NoncrossingConfigurations.definition_1_1_faces
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Combinatorial dissections realise bijectively the geometric dissections of P_{n+1}; faces (next-dart orbits) correspond to the components of the complement inside the polygon, with the face degree the number of surrounding sides'
+    - source: 'Proposition 1.2'
+      lean: NoncrossingConfigurations.proposition_1_2
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Corrected: the trees are finite; the bijection onto plane trees with n leaves and no vertex with one child, with the dual tree well defined (child order mirrored, see FORMALIZATION_REPORT.md D1, D6)'
+    - source: 'Definition 1.3'
+      lean: NoncrossingConfigurations.definition_1_3
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Galton-Watson law: branching property, uniqueness, finiteness when the mean is at most 1'
+    - source: 'Proposition 1.4'
+      lean: NoncrossingConfigurations.proposition_1_4_offspring, NoncrossingConfigurations.proposition_1_4
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Offspring laws and law of the tree of the uniform dissection, for every c in (0, 1/2)'
+    - source: 'Lemma 1.5'
+      lean: NoncrossingConfigurations.lemma_1_5
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Local limit for the number of leaves, with the constants; compared with Comparator'
+    - source: 'Corollary 1.6'
+      lean: NoncrossingConfigurations.corollary_1_6
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Asymptotics of the number of dissections; compared with Comparator'
+    - source: 'Definition 1.7'
+      lean: NoncrossingConfigurations.definition_1_7, NoncrossingConfigurations.definition_1_7_shape
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Non-crossing trees and their shape S(C), characterised by a shape labelling; compared with Comparator (shape as a definition hole)'
+    - source: 'Theorem 1.8'
+      lean: NoncrossingConfigurations.theorem_1_8
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Marckert-Panholzer law of the shape of a uniform non-crossing tree, with offspring laws given by their atoms'
+    - source: 'Theorem 2.1'
+      lean: NoncrossingConfigurations.theorem_2_1_i, NoncrossingConfigurations.theorem_2_1_ii, NoncrossingConfigurations.theorem_2_1_limit
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: '(i) and (ii) compared with Comparator; the limit is identified with the Brownian triangulation of formula (defbl)'
+    - source: 'Lemma 2.2'
+      lean: NoncrossingConfigurations.lemma_2_2
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Distribution of the leaves along the contour, in the paper''s contour-time form'
+    - source: 'Proposition 2.3'
+      lean: NoncrossingConfigurations.proposition_2_3
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Number of intersection points I^{alpha,beta} counted as points (D6); compared with Comparator'
+    - source: 'Remark 2.4'
+      lean: NoncrossingConfigurations.remark_2_4
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Functional version of Proposition 2.3, in Skorokhod form (D6)'
+    - source: 'Lemma 2.5'
+      lean: NoncrossingConfigurations.lemma_2_5
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Corrected: bound max(1, |u|) (D2)'
+    - source: 'Lemma 2.6'
+      lean: NoncrossingConfigurations.lemma_2_6
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Number of visited vertices against the contour, indexed by n+1'
+    - source: 'Theorem 2.7'
+      lean: NoncrossingConfigurations.theorem_2_7_i, NoncrossingConfigurations.theorem_2_7_ii
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Corrected: (i) constant with the span d, along n - 2 in H; (ii) along admissible sizes (D3); both compared with Comparator'
+    - source: 'Theorem 3.1'
+      lean: NoncrossingConfigurations.theorem_3_1
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Local limit at the root, stated setwise on the countable space of finite trees (D6); proved, not compared'
+    - source: 'Remark 3.2'
+      lean: NoncrossingConfigurations.remark_3_2
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Corrected: the offspring law is critical (D4)'
+    - source: 'Lemma 3.3'
+      lean: NoncrossingConfigurations.lemma_3_3
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Uniform integrability bound'
+    - source: 'Proposition 3.4'
+      lean: NoncrossingConfigurations.proposition_3_4
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Degree of the root face, with the limit a probability distribution; compared with Comparator'
+    - source: 'Proposition 3.5'
+      lean: NoncrossingConfigurations.proposition_3_5
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Corrected: the limit is 1 (D5); compared with Comparator'
+    - source: 'Proposition 3.6'
+      lean: NoncrossingConfigurations.proposition_3_6
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Degree of the vertex 1, with the geometric law explicit; compared with Comparator'
+    - source: 'Theorem 3.7'
+      lean: NoncrossingConfigurations.theorem_3_7
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Maximal vertex degree bound; compared with Comparator'
+    - source: 'Remark 3.8'
+      lean: NoncrossingConfigurations.remark_3_8
+      module: NoncrossingConfigurations.Statements
+      status: proved
+      note: 'Uniform bound P_{mu,i}(lambda = n) <= C i P_mu(lambda = n)'
+    - source: 'Conjecture 3.9'
+      lean: NoncrossingConfigurations.conjecture_3_9
+      module: NoncrossingConfigurations.Defs
+      status: stated
+      note: 'Stated only, as a Prop, and not proved here; proved by K. Rivera-Lopez and D. Rizzolo (arXiv:2204.01687, Theorem 1)'
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.
