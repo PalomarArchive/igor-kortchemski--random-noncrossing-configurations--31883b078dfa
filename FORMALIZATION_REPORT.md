@@ -195,5 +195,5 @@ A different Lean proof does not repair a gap in the manuscript: the errors of D1
 
 - No numbered result in scope is unproved, except Conjecture 3.9, which is stated only (not proved here; proved by Rivera-Lopez and Rizzolo, arXiv:2204.01687, Theorem 1).
 - Theorem 3.1 is proved but not among the compared statements: its Kesten law is defined by library declarations that a Mathlib-only Challenge cannot restate.
-- Not done at this revision: the CI workflow and the official Palomar verification (both need the public repository); the corrigendum for the authors is prepared separately.
+- The CI workflow of the public repository (strict build, Challenge, axioms of the 29 numbered declarations) passes. Not done at this revision: the official Palomar verification; the corrigendum for the authors is prepared separately.
 - Not examined: the unnumbered claims outside the scope (Section 2.4 on other configurations, the longest-diagonal law, the refinement of the lower bound of [BPS08]).

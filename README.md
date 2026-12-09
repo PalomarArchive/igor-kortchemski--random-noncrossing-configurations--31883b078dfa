@@ -2,8 +2,9 @@
 
 [![CI](https://github.com/igor-kortchemski/random-noncrossing-configurations/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/random-noncrossing-configurations/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-CI and the Palomar preflight have not yet run on the public repository; the local verification is
-in the [report](FORMALIZATION_REPORT.md#verification-and-assumptions).
+The CI badge above shows the build of the current `main` (strict build, the Challenge, and the
+axioms of the 29 numbered declarations). The official Palomar preflight has not yet been run; the
+local verification is in the [report](FORMALIZATION_REPORT.md#verification-and-assumptions).
 
 Lean 4 formalization of *Random non-crossing plane configurations: A conditioned Galton-Watson
 tree approach* by Nicolas Curien and Igor Kortchemski

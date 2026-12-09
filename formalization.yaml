@@ -157,7 +157,8 @@ review:
     in a fresh clone, the strict build passed and a local run of the
     Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
     replay) passed; later commits change documentation only. The CI workflow
-    and the Palomar preflight have not yet run on the public repository.
+    (strict build, Challenge, axioms of the 29 numbered declarations) passes on
+    the public repository.
 alignment:
   namespace: NoncrossingConfigurations
   statements:
